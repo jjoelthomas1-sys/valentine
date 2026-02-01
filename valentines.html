@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0.6;
+            pointer-events: none;
+            animation: float 6s infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        h1 {
+            color: #764ba2;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .yes-btn {
+            background-color: #ff6b6b;
+            color: white;
+        }
+
+        .yes-btn:hover {
+            background-color: #ff5252;
+            transform: scale(1.1);
+        }
+
+        .no-btn {
+            background-color: #4ecdc4;
+            color: white;
+        }
+
+        .no-btn:hover {
+            background-color: #45b7aa;
+            transform: scale(1.05);
+        }
+
+        .message {
+            display: none;
+            font-size: 2em;
+            margin-top: 30px;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .yes-message {
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+
+        .no-message {
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        .reset-btn {
+            background-color: #667eea;
+            color: white;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .reset-btn:hover {
+            background-color: #5568d3;
+        }
+
+        .hearts-decoration {
+            font-size: 3em;
+            letter-spacing: 10px;
+            margin-bottom: 20px;
+            animation: heartBeat 1s infinite;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.2);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hearts-decoration">❤️ ❤️ ❤️</div>
+        <h1>Will you be my Valentine Leah?<br><span style="font-size: 0.6em; color: #999;">(say no if fake)</span></h1>
+        <div class="buttons">
+            <button class="yes-btn" onclick="showYesMessage()">YES</button>
+            <button class="no-btn" onclick="showNoMessage()">NO</button>
+        </div>
+        <div class="message yes-message" id="yesMessage">
+            ❤️ Yayyy I love you so much baby! ❤️
+        </div>
+        <div class="message no-message" id="noMessage">
+            Stop lying you do! 🥰
+            <div style="margin-top: 20px; font-size: 1.5em;">
+                <button class="yes-btn" onclick="showYesMessage()" style="display: inline-block;">YES</button>
+            </div>
+        </div>
+        <button class="reset-btn" id="resetBtn" onclick="reset()">Try Again</button>
+    </div>
+
+    <script>
+        function createHearts() {
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(heart);
+            }
+        }
+
+        function showYesMessage() {
+            document.querySelector('.buttons').style.display = 'none';
+            document.getElementById('noMessage').style.display = 'none';
+            document.getElementById('yesMessage').style.display = 'block';
+            document.getElementById('resetBtn').style.display = 'block';
+            createConfetti();
+        }
+
+        function showNoMessage() {
+            document.querySelector('.buttons').style.display = 'none';
+            document.getElementById('yesMessage').style.display = 'none';
+            document.getElementById('noMessage').style.display = 'block';
+        }
+
+        function reset() {
+            document.querySelector('.buttons').style.display = 'flex';
+            document.getElementById('yesMessage').style.display = 'none';
+            document.getElementById('noMessage').style.display = 'none';
+            document.getElementById('resetBtn').style.display = 'none';
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'heart';
+                confetti.textContent = '❤️';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-50px';
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confetti.style.fontSize = (Math.random() * 1.5 + 1.5) + 'rem';
+                document.body.appendChild(confetti);
+            }
+        }
+
+        // Create initial hearts on page load
+        window.addEventListener('load', createHearts);
+    </script>
+</body>
+</html>
